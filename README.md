@@ -1,7 +1,7 @@
-# Shashwat Hospital — Orthopaedic & Surgical Healthcare Platform
+# Shashwat Hospital — Official Website
 
 <p align="center">
-  <strong>Full-Stack Patient-First Healthcare Web Platform for Shashwat Hospital, Nerul, Navi Mumbai</strong><br />
+  <strong>Official website for Shashwat Hospital — Orthopaedic &amp; Surgical Care in Nerul, Navi Mumbai</strong><br />
   Built with Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, and Supabase PostgreSQL.
 </p>
 
@@ -17,37 +17,37 @@
 
 ## Overview
 
-**Shashwat Hospital** is a full-stack orthopaedic and surgical healthcare web application featuring:
+This repository contains the website and patient/staff web portals for **Shashwat Hospital**, an orthopaedic and surgical hospital in **Nerul, Navi Mumbai**:
 
-- A modern public hospital website with interactive biomechanical & clinical tools (Foot & Ankle Pain Zone Checker, 3D Custom Orthotics Analyzer, Joint Recovery Calculator, Surgical Tech Customizer, and 5-step OPD Appointment Wizard).
-- Three role-protected clinical portals: **Hospital Admin Console**, **Doctor Clinical Portal**, and **Patient Self-Portal**.
-- A Supabase PostgreSQL persistence layer with Row Level Security (RLS), immutable audit logging, PII redaction, and an optional standalone in-memory demo fallback for local development.
-- Indian healthcare & data protection compliance pages (DPDP Act 2023 Privacy Policy, Medical Terms & Disclaimers, Patient Rights Charter, Refund Policy, and Grievance Redressal).
+- **Public Hospital Website:** Patient-friendly orthopaedic guides, interactive joint/foot assessment tools, doctor directory, and online OPD appointment & second-opinion requests.
+- **Hospital Portals:** Role-protected **Admin Desk**, **Doctor Portal**, and **Patient Portal** for managing appointments, clinical visit notes, and medical reports.
+- **Database & Security:** Supabase PostgreSQL persistence with Row Level Security (RLS), audit logging, PII redaction, and an optional in-memory demo mode for local development.
+- **Healthcare & Legal Compliance:** Dedicated Indian statutory pages covering the DPDP Act 2023 Privacy Policy, Medical Terms & Disclaimers, Patient Rights Charter, Refund Policy, and Grievance Redressal.
 
 ---
 
 ## Key Features
 
-### Public Clinical Experience
+### Public Hospital Website
 - **Interactive Orthopaedic Tools:**
-  - **Foot & Ankle Clinic (`/foot-and-ankle`):** Interactive pain zone explorer and 3D laser custom orthotics & gait analyzer.
-  - **Recovery & Surgical Explorers:** Joint recovery timeline calculator and surgical technology customizer.
-  - **Guided Scheduling (`/appointment` & `/second-opinion`):** 5-step OPD appointment booking wizard and second-opinion upload workflow (supports PDF/image medical reports up to 10 MB).
-- **Comprehensive Medical Content:** Dedicated directories for `/doctors`, `/conditions`, `/treatments`, `/facilities`, `/orthopaedics`, `/rehabilitation`, `/emergency`, `/health-library`, and `/patient-stories`.
-- **No-Fabrication Verification Guard (`lib/verify.ts`):** Unverified hospital metadata is marked `VERIFY_WITH_HOSPITAL` in `data/hospital.ts` and `data/doctors.ts` and guarded with `isVerified()` so unconfirmed contact details are never rendered as live links.
-- **Multi-Language Support (`lib/i18n/translations.ts`):** Built-in UI translations and language switcher.
+  - **Foot & Ankle Clinic (`/foot-and-ankle`):** Interactive pain zone explorer and custom orthotics & gait analyzer.
+  - **Recovery & Surgical Guides:** Joint recovery timeline estimator and surgical technology overview.
+  - **OPD Appointment & Second Opinion (`/appointment`, `/second-opinion`):** 5-step appointment booking wizard and second-opinion form supporting PDF/image report uploads (up to 10 MB).
+- **Clinical Information Pages:** Dedicated pages for `/doctors`, `/conditions`, `/treatments`, `/facilities`, `/orthopaedics`, `/rehabilitation`, `/emergency`, `/health-library`, and `/patient-stories`.
+- **No-Fabrication Verification Guard (`lib/verify.ts`):** Unverified hospital details are marked `VERIFY_WITH_HOSPITAL` in `data/hospital.ts` and `data/doctors.ts` and guarded with `isVerified()` so unconfirmed phone numbers, addresses, or credentials are never shown as live links.
+- **Multi-Language Support (`lib/i18n/translations.ts`):** Built-in language switcher and UI translations.
 
-### Triple-Surface Clinical Portals & Security
-- **Middleware Route Protection (`middleware.ts`):** Protects `/admin/*`, `/doctor/*`, `/patient/*`, and their corresponding `/api/*` endpoints.
-- **Admin Dashboard (`/admin`):** Manage OPD appointments, second-opinion requests, triage priorities, doctor roster, and dashboard statistics.
-- **Doctor Portal (`/doctor`):** View assigned patients, visit histories, and submit append-only clinical treatment notes.
-- **Patient Portal (`/patient`):** Authenticated view for upcoming consultations, visit records, and medical reports.
-- **Security & Compliance (`lib/security.ts`, `lib/audit.ts`):** PII scrubbing before logging, audit event tracking, and an API security verification script (`scripts/verify-security.js`).
+### Hospital Portals & Data Protection
+- **Middleware Route Protection (`middleware.ts`):** Protects `/admin/*`, `/doctor/*`, `/patient/*`, and their `/api/*` routes.
+- **Admin Desk (`/admin`):** Review OPD appointments, second-opinion submissions, triage priorities, doctors, and hospital summary stats.
+- **Doctor Portal (`/doctor`):** View assigned patients, visit histories, and add append-only clinical treatment notes.
+- **Patient Portal (`/patient`):** Authenticated access to upcoming appointments, visit records, and medical reports.
+- **Security & Auditing (`lib/security.ts`, `lib/audit.ts`):** PII scrubbing in logs, audit trail recording, and an API security check script (`scripts/verify-security.js`).
 
 ### Database & Notifications
-- **Supabase Schema (`supabase/schema.sql`):** 9 tables, 3 custom ENUMs, and 33 Row Level Security (RLS) policies isolating admin, doctor, and patient data.
-- **Notification Integrations (`lib/notifications/`):** Ready-to-wire dispatchers for Email (Resend), WhatsApp Cloud API (Meta Graph API), and Web Push.
-- **Standalone Demo Mode:** Supports running locally with an in-memory store when `ALLOW_DEV_FALLBACK` / offline mode is used without external Supabase credentials.
+- **Supabase Schema (`supabase/schema.sql`):** 9 tables, 3 custom ENUMs, and 33 Row Level Security (RLS) policies isolating admin, doctor, and patient records.
+- **Notification Helpers (`lib/notifications/`):** Integrations for Email (Resend), WhatsApp Cloud API (Meta Graph API), and Web Push.
+- **Offline Demo Mode:** Supports running locally with an in-memory store when Supabase credentials are not configured.
 
 ---
 
@@ -59,7 +59,7 @@
 | **Frontend** | React `18.3.1`, TypeScript `5.6.3`, Tailwind CSS `3.4.14`, Lucide React, Canvas Confetti |
 | **Backend & Auth** | Next.js Route Handlers (`app/api/*`), `@supabase/supabase-js` `2.116.0`, `@supabase/ssr` `0.12.7` |
 | **Database** | PostgreSQL via Supabase (`supabase/schema.sql`) |
-| **Quality & Testing** | ESLint `8.57.1` (`eslint-config-next`), custom API security suite (`scripts/verify-security.js`) |
+| **Quality & Testing** | ESLint `8.57.1` (`eslint-config-next`), API security suite (`scripts/verify-security.js`) |
 
 ---
 
@@ -68,19 +68,19 @@
 ```text
 shashwat-hospital/
 ├── app/
-│   ├── page.tsx                         # Main landing page
-│   ├── layout.tsx & globals.css         # Root layout & dark glassmorphic theme
+│   ├── page.tsx                         # Hospital home page
+│   ├── layout.tsx & globals.css         # Root layout & styling
 │   ├── about/ & contact/                # Hospital overview, location & contact
 │   ├── appointment/ & second-opinion/   # OPD booking wizard & report upload form
 │   ├── conditions/ & treatments/        # Dynamic [slug] clinical guides
-│   ├── doctors/ & facilities/           # Specialist directory & hospital facilities
-│   ├── foot-and-ankle/ & orthopaedics/  # Sub-specialty hubs
+│   ├── doctors/ & facilities/           # Doctor directory & hospital facilities
+│   ├── foot-and-ankle/ & orthopaedics/  # Orthopaedic & foot clinic pages
 │   ├── emergency/ & rehabilitation/     # Trauma care & post-op rehab pages
 │   ├── health-library/ & patient-stories/
 │   ├── privacy-policy/, terms/, patient-rights/, refund-policy/, grievance-redressal/
-│   ├── admin/, doctor/, patient/        # Role-based portals & login pages
+│   ├── admin/, doctor/, patient/        # Staff, doctor & patient portals
 │   └── api/                             # 12 REST Route Handlers (appointments, admin, doctor, patient)
-├── components/                          # 39 React components (public UI, admin & doctor layouts)
+├── components/                          # 39 React components (public site, admin & doctor UI)
 ├── data/                                # 10 typed datasets (hospital, doctors, treatments, conditions, etc.)
 ├── lib/
 │   ├── supabase/                        # client.ts, server.ts, service.ts, auth-helper.ts
@@ -88,13 +88,13 @@ shashwat-hospital/
 │   ├── i18n/translations.ts             # Multi-language dictionary
 │   ├── audit.ts, security.ts, verify.ts # Audit logging, PII redaction & verification guards
 │   └── site.ts, utils.ts
-├── public/                              # Static assets & PWA manifest.json
-├── scripts/verify-security.js           # Automated API authorization & sanitization check
+├── public/                              # Static assets & manifest.json
+├── scripts/verify-security.js           # API authorization & sanitization check
 ├── supabase/schema.sql                  # PostgreSQL DDL (9 tables, 3 ENUMs, 33 RLS policies)
 ├── types/database.ts                    # Database TypeScript interfaces
 ├── middleware.ts                        # Route & API auth middleware
 ├── .env.example                         # Environment variable template
-└── campus-connect/                      # Separate archived sub-project (own README & deployment docs)
+└── campus-connect/                      # Separate sub-project (own README & deployment docs)
 ```
 
 ---
@@ -128,7 +128,7 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase public anonymous key | For live DB/Auth |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only Supabase service role key (never expose client-side) | For admin server routes |
 | `ALLOW_DEV_FALLBACK` | Enables in-memory demo store for local offline testing (`false` in production) | Optional |
-| `RESEND_API_KEY`, `HOSPITAL_ALERT_EMAIL`, `HOSPITAL_FROM_EMAIL` | Staff & patient transactional email alerts | Optional |
+| `RESEND_API_KEY`, `HOSPITAL_ALERT_EMAIL`, `HOSPITAL_FROM_EMAIL` | Staff & patient email notifications | Optional |
 | `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_TEMPLATE_NAME` | Meta WhatsApp Cloud API notifications | Optional |
 | `TEST_BASE_URL` | Target URL for `scripts/verify-security.js` (default: `http://localhost:3000`) | Optional |
 
@@ -164,7 +164,7 @@ node scripts/verify-security.js
 
 ## Documentation
 
-Additional project documentation included in this repository:
+Additional documentation included in this repository:
 
 - [`HANDOVER.md`](./HANDOVER.md) — Architecture, environment setup, and database migration guide
 - [`RECOVERY_AUDIT.md`](./RECOVERY_AUDIT.md) — Detailed codebase and verification audit
@@ -176,7 +176,7 @@ Additional project documentation included in this repository:
 
 ## Deployment
 
-Deploy seamlessly to **Vercel** (recommended for Next.js App Router + API routes) or any Node.js hosting provider:
+Deploy to **Vercel** (recommended for Next.js App Router + API routes) or any Node.js hosting provider:
 
 1. Push the repository to GitHub.
 2. Import the project in **Vercel**.
